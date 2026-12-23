@@ -3,25 +3,17 @@ id: squared-money-gutenberg
 title: We de-Elementored Squared Money
 tag: Work
 date: 2026-10-25
-summary: Nearly 480 pages and posts moved to plain WordPress blocks, with every word checked on the way.
+summary: We moved the site to plain Gutenberg, aligned disparate CSS across hundreds of pages, and proved no text content changed.
 ---
 
-Tonight we "de-Elementored" the Squared Money site! No more Elementor, just plain WordPress blocks in one theme.
-
-That's nearly 480 pages and posts, with 77 page layouts converted.
-
-## Tidying up
-
-Years of page builder had left a lot of copies of the same thing. Where two copies disagreed, the more accessible one won.
+We "de-Elementored" the Squared Money site and moved to plain Gutenberg! Had to align disparate CSS over nearly 480 pages and posts, and harmonise the design and components.
 
 ![4 versions of the landing page CSS became one stylesheet. 6 copies of the scroll reveal script became one. One hero block is used on 35 pages. Grey text went from #888 to the more readable #767676.](images/squared-money-css.webp)
 
-## Checking every word
+## Proving nothing changed
 
-We're in a highly regulated industry, so the words on a page really matter. A migration this big can't just _look_ right, we need proof.
-
-So a script compared the text of every converted page before and after, character by character. Any difference went to a person to review.
+Plus we had to provide clear verifiable proof that no text content changed, due to the highly regulated nature of the industry. A script compared the text of every page before and after, and any difference went to a person.
 
 ![Before and after text side by side. A match gets a tick. A difference is flagged for a person to review.](images/squared-money-text-check.webp)
 
-With AI doing more of the heavy lifting on big jobs like this, I think this matters more than ever. Trust the process you can verify, not the one that just looks finished.
+Big takeaway for me is just how important verifiable processes are for large migrations in the AI era.

@@ -3,29 +3,29 @@ id: shelving-markup
 title: Shelving Markdown parser
 tag: Work
 date: 2026-11-12
-summary: Writing your own Markdown parser is basically a rite of passage. Mine also fixes the bits of Markdown I disagree with.
+summary: Writing your own Markdown parser by hand is basically a rite of passage for developers. Here's why I wrote mine.
 ---
 
-Shelving has its own Markdown parser (this page is rendered with it!). Four reasons why.
+Shelving has its own Markdown parser (this page is rendered with it!). Why?
 
 ## 1. It's a rite of passage
 
-Every developer writes a Markdown parser at some point. This is mine.
+Writing your own Markdown parser by hand is basically a rite of passage for developers.
 
 ## 2. Strong isn't "double emphasis"
 
-In Markdown, `*one star*` and `_underscores_` both mean italic, and bold is just _more_ italic. I fundamentally disagree with that.
+There are things I fundamentally disagree with in Markdown. Strong isn't "double emphasis".
 
 ![In Markdown, stars and underscores both mean italic, and bold is double emphasis. In Shelving, stars are always bold and underscores are always italic.](images/markup-emphasis.webp)
 
-Stars for bold, underscores for italic. Obvious. It's how WhatsApp and Slack already work, so people type it without thinking.
+Reserve stars for bold and underscores for italics. Which is obvious, and how Markdown-ish inspired systems like WhatsApp work.
 
 ## 3. Fewer dependencies
 
-Markdown parsers tend to be weirdly big, and lots of them bring dependencies of their own. Shelving's is a few small rules with none at all.
+It's nice to reduce external dependencies in a project, and Markdown parsers tend to be weirdly big and include deps of their own.
 
 ## 4. Custom syntax!
 
-Each rule is a regular expression and a function that returns React elements, so adding new syntax is easy. In my projects a `#tag` becomes a link, or a card when it's on a line of its own.
+It's nice to be able to implement custom syntax! I use this on projects to enhance #tags into links, or even cards when they appear on a line on their own.
 
 ![A #tag in a sentence becomes a link. A #tag on its own line becomes a card.](images/markup-tags.webp)

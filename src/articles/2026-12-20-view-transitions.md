@@ -3,12 +3,12 @@ id: view-transitions
 title: I'm a bit obsessed with view transitions
 tag: Thoughts
 date: 2026-12-20
-summary: Smooth, fast page changes with almost no code. I tried them on Squared Money, then bedded them deep into Trajectory.
+summary: Recently been obsessed with view transitions. Loving the performance and the clean-ness of it.
 ---
 
-View transitions let the browser animate from one page to the next. You change the page, and the browser does the in-between. Loving the performance, and the code stays clean.
+My recent obsession is view transitions! I experimented with them on the Moneymatch platform, then bedded them really deeply into Trajectory's platform, which is built on Shelving.
 
-I first tried them on the Squared Money form, so each step slides into the next. Then I bedded them deep into Trajectory, which is built on my own library, Shelving.
+Loving the performance, and the clean-ness of it.
 
 ![Trajectory's site on a phone. Each page slides in from the right, and slides back from the left when you go back.](images/view-transitions-trajectory.mp4)
 
@@ -16,12 +16,17 @@ This site uses them too. Click a card and it grows into the article.
 
 ![On this site, an article card grows into the full article, and the header shrinks into a strip at the top.](images/view-transitions-site.mp4)
 
-## Tabs, like a real app
+The tabs in Trajectory were the hardest bit, so they got their own article: [Nativelike app tabs in a browser](/article/app-tabs).
 
-The hard part was tabs.
+## The Safari bug
 
-On a phone, every tab keeps its own stack of pages. Go deep in one tab, switch away, come back, and you're where you left it. Back goes back within that tab.
+iOS Safari has a bug: content that slid in doesn't slide out later.
 
-On the web you also need the browser's back and forward buttons to just work, and those two ideas fight each other.
+When an element is only on one side of a transition (it enters, or it leaves), Safari also starts the animation on the missing image. Then it won't start an animation with the same name on that image again. So when the element later leaves for real, it doesn't slide out, it just disappears.
 
-So I revamped Shelving's navigation around the new _Navigation API_. Each tab gets its own stack, back and forward slide the right way, and it still feels like a web page, not a trap.
+How to avoid it:
+
+- Make a copy of each keyframe with its own name (we add `-only`), and use it with `:only-child` when the element is on one side only. A new name means Safari runs it.
+- Put one `<ViewTransition>` around all your pages, not one inside each page. With one per page Safari loses the exit animation.
+- If old content "echoes" on iOS, look for margins that change between pages (a `:first-child` rule is the usual one). `contain: paint` can fix it.
+- Write `animation-name` and friends as longhands. Some build tools rename the name in a shorthand with a `var()` in it, and some don't.

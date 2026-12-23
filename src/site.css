@@ -508,8 +508,8 @@ main {
 	padding: 0;
 	background: none;
 }
-/* A phone video is narrow: keep it phone sized, in the middle. */
-.prose .photo:has(video[src*="trajectory"]) {
+/* A phone video or screenshot is narrow: keep it phone sized, in the middle. Name the file with "-phone" (or "trajectory" for the app videos). */
+.prose .photo:has(video[src*="trajectory"], [src*="-phone"]) {
 	width: min(340px, 100%);
 	margin-inline: auto;
 }
