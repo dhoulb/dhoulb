@@ -14,6 +14,7 @@ const LINKS = [
 /** The home page: my receipt in the middle, and the latest articles under it on pieces of dot grid card. */
 export function HomePage(): ReactElement {
 	const articles = useArticles();
+	const latest = articles.slice(0, 6);
 	return (
 		<Page title="Dave Houlbrooke" description="Dave Houlbrooke. Product engineering, climbing, design. Little wins and things I've made.">
 			<div className="home">
@@ -53,10 +54,15 @@ export function HomePage(): ReactElement {
 <section className="latest">
 					<h2 className="paint">Latest</h2>
 					<div className="cards">
-						{articles.map(article => (
+						{latest.map(article => (
 							<ArticleCard key={article.id} article={article} />
 						))}
 					</div>
+					<p className="all-link">
+						<a href="/articles" className="paint">
+							All {articles.length} articles →
+						</a>
+					</p>
 				</section>
 </ViewTransition>
 			</div>

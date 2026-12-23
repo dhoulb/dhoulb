@@ -298,12 +298,67 @@ main {
 .latest {
 	width: 100%;
 }
+.latest h1,
 .latest h2 {
 	margin: 0 0 28px;
 	text-align: center;
 	color: var(--cream);
 	font-size: clamp(2.2rem, 7vw, 3rem);
 	text-shadow: 3px 3px 0 var(--orange);
+}
+/* The tag links on the articles page: stamps on a strip of receipt paper. The current one is inked in. */
+.tags {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 12px 14px;
+	width: fit-content;
+	max-width: 100%;
+	margin: -8px auto 36px;
+	padding: 12px 18px;
+	background: var(--paper);
+	box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
+	transform: rotate(-0.6deg);
+}
+.tags .stamp {
+	font-size: 0.8rem;
+	text-decoration: none;
+}
+.tags .stamp:nth-child(even) {
+	transform: rotate(2deg);
+}
+.tags .stamp[aria-current="page"] {
+	background: color-mix(in srgb, currentcolor 16%, transparent);
+	border-width: 3px;
+}
+.stamp-all {
+	color: #140b05;
+}
+a.stamp {
+	text-decoration: none;
+}
+a.stamp:hover {
+	transform: rotate(0deg) scale(1.06);
+}
+/* "All articles" under the latest cards, and the feed link on the articles page. */
+.all-link,
+.feed-link {
+	margin: 40px 0 0;
+	text-align: center;
+}
+.all-link a {
+	color: var(--cream);
+	font-size: 1.4rem;
+	text-decoration: none;
+	text-shadow: 2px 2px 0 var(--orange);
+}
+.all-link a:hover {
+	color: var(--yellow);
+}
+.feed-link a {
+	color: var(--cream);
+	font-family: var(--mono);
+	font-size: 0.85rem;
 }
 .cards {
 	display: grid;
@@ -476,6 +531,18 @@ main {
 .prose li::marker {
 	color: #e5650c;
 	font-weight: 700;
+}
+/* A heading is a link to itself, so each section has its own address. It looks like a heading, with a # on hover. */
+.prose a.anchor {
+	color: inherit;
+	text-decoration: none;
+}
+.prose a.anchor:hover::after {
+	content: " #";
+	color: var(--orange);
+}
+.prose :is(h2, h3)[id] {
+	scroll-margin-top: 24px;
 }
 .prose a {
 	color: #c4500a;

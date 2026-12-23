@@ -1,5 +1,14 @@
 import type { ReactElement } from "react";
-import { createBlockRegExp, createMarkupRule, MARKUP_RULES, type MarkupRules } from "shelving/markup";
+import {
+	createBlockRegExp,
+	createLineRegExp,
+	createMarkupRule,
+	LINE_CONTENT_REGEXP,
+	LINE_SPACE_REGEXP,
+	MARKUP_RULES,
+	type MarkupRules,
+} from "shelving/markup";
+import { getSlug } from "shelving/util/string";
 import { Markup } from "shelving/ui/misc/Markup.js";
 
 /** The Markdown body of an article, with images. */
@@ -36,4 +45,31 @@ const IMAGE_RULE = createMarkupRule(
 	1,
 );
 
-const ARTICLE_RULES: MarkupRules = [IMAGE_RULE, ...MARKUP_RULES];
+/**
+ * A heading, like shelving's own, with its text as a link to itself (`#slug`), so every section has an address to share.
+ * - Runs before shelving's heading rule, so it wins.
+ */
+const ANCHOR_HEADING_RULE = createMarkupRule(
+	createLineRegExp<{ prefix: string; heading?: string }>(`(?<prefix>#{1,6})(?:${LINE_SPACE_REGEXP}+(?<heading>${LINE_CONTENT_REGEXP}))?`),
+	(key, { prefix, heading = "" }, parser) => {
+		const Heading = `h${prefix.length}` as "h2";
+		const title = heading.trim();
+		const id = getSlug(title);
+		const children = parser.parse(title, "inline");
+		return (
+			<Heading key={key} id={id}>
+				{id ? (
+					<a href={`#${id}`} className="anchor">
+						{children}
+					</a>
+				) : (
+					children
+				)}
+			</Heading>
+		);
+	},
+	["block"],
+	1,
+);
+
+const ARTICLE_RULES: MarkupRules = [IMAGE_RULE, ANCHOR_HEADING_RULE, ...MARKUP_RULES];

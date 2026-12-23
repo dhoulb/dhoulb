@@ -15,7 +15,9 @@ Personal site for Dave Houlbrooke. No framework: React pages rendered to static 
 ## How it's built
 
 - `build.ts` reads `src/articles/*.md`, bundles `client.tsx` for the browser, bundles `render.tsx` for Bun, and renders every page.
-- `/` is `dist/index.html`. `/article/{id}` is `dist/article/{id}.html`, which Cloudflare serves with no trailing slash. Anything else gets `dist/404.html`.
+- `/` is `dist/index.html`. `/article/{id}` is `dist/article/{id}.html`, `/articles` lists every article and `/articles/{tag}` each tag, all served with no trailing slash. Anything else gets `dist/404.html`.
+- `/feed.xml` is a full-text RSS feed (`renderFeed()` in `render.tsx`), with absolute links. Every page links to it.
+- Each article heading links to itself (`#slug`), so every section has its own address.
 - Every page has all the articles as JSON in `<script id="site-articles">`. `client.tsx` hydrates with it, then shelving's `<Navigation>` swaps pages with no reload.
 - `public/` is copied to `dist/` as it is.
 

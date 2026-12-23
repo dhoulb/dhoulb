@@ -22,7 +22,7 @@ export function ArticlePage({ id }: { readonly id?: string | undefined }): React
 				<ViewTransition name={`article-${id}`} share="morph">
 					<article className="cardstock sheet">
 						<p className="meta">
-							<Stamp tag={tag} />
+							<Stamp tag={tag} link />
 							<time dateTime={date}>{formatDate(date)}</time>
 						</p>
 						<ViewTransition name={`title-${id}`} share="morph">

@@ -7,8 +7,9 @@ import type { Routes } from "shelving/ui/router/Routes.js";
 import type { PossibleMeta } from "shelving/ui/util/meta.js";
 import type { AbsolutePath } from "shelving/util/path";
 import { Dots } from "./components/Dots.js";
-import { type Article, ContentContext } from "./content.js";
+import { type Article, ContentContext, TAGS } from "./content.js";
 import { ArticlePage } from "./pages/ArticlePage.js";
+import { ArticlesPage } from "./pages/ArticlesPage.js";
 import { HomePage } from "./pages/HomePage.js";
 import { NotFoundPage } from "./pages/NotFoundPage.js";
 import "./site.css";
@@ -16,11 +17,14 @@ import "./site.css";
 const ROUTES: Routes = {
 	"/": HomePage,
 	"/article/{id}": ArticlePage,
+	"/articles": ArticlesPage,
+	"/articles/{tag}": ArticlesPage,
 };
 
 /** Every page path: the build writes one HTML file for each. */
 export function getSitePaths(articles: readonly Article[]): readonly AbsolutePath[] {
-	return ["/", ...articles.map(({ id }): AbsolutePath => `/article/${id}`)];
+	const tags = TAGS.filter(tag => articles.some(a => a.tag === tag));
+	return ["/", "/articles", ...tags.map((tag): AbsolutePath => `/articles/${tag}`), ...articles.map(({ id }): AbsolutePath => `/article/${id}`)];
 }
 
 export interface SiteProps extends PossibleMeta {
@@ -50,7 +54,7 @@ export function Site({ articles, ...meta }: SiteProps): ReactElement {
 }
 
 /**
- * Scroll to the top for a new page, or back to where it was for the browser's back and forward buttons.
+ * Scroll to the top for a new page (or to the heading in its `#hash`), or back to where it was for the browser's back and forward buttons.
  * - Runs in a layout effect, inside the transition, so the new page is already scrolled when the view transition starts.
  */
 function ScrollTop(): null {
@@ -78,7 +82,10 @@ function ScrollTop(): null {
 			first.current = false;
 			return;
 		}
-		window.scrollTo(0, traversing.current ? (positions.current.get(url.href) ?? 0) : 0);
+		// A link to a heading (`#slug`) scrolls to the heading, not the top.
+		const target = !traversing.current && url.hash ? document.getElementById(decodeURIComponent(url.hash.slice(1))) : null;
+		if (target) target.scrollIntoView();
+		else window.scrollTo(0, traversing.current ? (positions.current.get(url.href) ?? 0) : 0);
 		traversing.current = false;
 	}, [url]);
 

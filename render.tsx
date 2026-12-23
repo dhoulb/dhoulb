@@ -1,7 +1,8 @@
 /** Render side of the build, bundled by `Bun.build` so CSS and font URLs match the browser bundle. */
 import { mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { renderToString } from "react-dom/server";
+import { renderToStaticMarkup, renderToString } from "react-dom/server";
+import { ArticleBody } from "./src/components/ArticleBody.js";
 import type { Article } from "./src/content.js";
 import { getSitePaths, Site } from "./src/Site.js";
 
@@ -27,6 +28,7 @@ export async function renderSite(articles: readonly Article[], root: URL, outdir
 					<link rel="icon" href="/favicon.ico" sizes="48x48" />
 					<link rel="icon" type="image/png" href="/favicon.png" />
 					<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+					<link rel="alternate" type="application/rss+xml" title="Dave Houlbrooke" href="/feed.xml" />
 					<link rel="stylesheet" href={stylesheet} />
 					<script type="application/json" id="site-articles" dangerouslySetInnerHTML={{ __html: json }} />
 					<script type="module" src={script} async />
@@ -39,7 +41,47 @@ export async function renderSite(articles: readonly Article[], root: URL, outdir
 	const paths = getSitePaths(articles);
 	for (const path of paths) await write(join(outdir, path === "/" ? "index.html" : `${path}.html`), render(path));
 	await write(join(outdir, "404.html"), render("/404"));
+	await write(join(outdir, "feed.xml"), renderFeed(articles, root));
 	return paths.length;
+}
+
+/** Escape text for XML. */
+function escapeXML(text: string): string {
+	return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+}
+
+/**
+ * The full-text RSS feed at `/feed.xml`, newest first.
+ * - Each item has the whole article as HTML in `content:encoded`, with every link, image and video made absolute, so it works in any reader.
+ */
+export function renderFeed(articles: readonly Article[], root: URL): string {
+	const feed = new URL("/feed.xml", root).href;
+	const items = articles.map(({ id, title, date, summary, body }) => {
+		const link = new URL(`/article/${id}`, root).href;
+		const html = renderToStaticMarkup(<ArticleBody>{body}</ArticleBody>)
+			.replace(/(src|poster|href)="#/g, `$1="${link}#`)
+			.replace(/(src|poster|href)="\//g, `$1="${root.origin}/`);
+		return `<item>
+<title>${escapeXML(title)}</title>
+<link>${link}</link>
+<guid isPermaLink="true">${link}</guid>
+<pubDate>${new Date(`${date}T12:00:00Z`).toUTCString()}</pubDate>
+<description>${escapeXML(summary)}</description>
+<content:encoded><![CDATA[<p><em>${escapeXML(summary)}</em></p>${html.replaceAll("]]>", "]]]]><![CDATA[>")}]]></content:encoded>
+</item>`;
+	});
+	return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+<title>Dave Houlbrooke</title>
+<link>${root.href}</link>
+<description>Little wins and things I've made.</description>
+<language>en-gb</language>
+<atom:link href="${feed}" rel="self" type="application/rss+xml" />
+${articles[0] ? `<lastBuildDate>${new Date(`${articles[0].date}T12:00:00Z`).toUTCString()}</lastBuildDate>\n` : ""}${items.join("\n")}
+</channel>
+</rss>
+`;
 }
 
 async function write(file: string, content: string): Promise<void> {
