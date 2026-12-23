@@ -24,7 +24,7 @@ iOS Safari 26 has a bug, and [we filed it with WebKit](https://bugs.webkit.org/s
 
 Three panels, one class for both directions. 1 to 2 is fine. 2 to 3, panel 2 just vanishes. 3 to 1 doesn't slide at all. Chrome is fine throughout.
 
-Looks like Safari runs the animation on the empty "old" image when something only enters, then won't run it again on that name. So when it leaves for real, nothing.
+Looks like Safari runs the animation on the empty "old" image when something only enters, then won't run it again on that name. So when it leaves for real, nothing :'(
 
 Avoiding it:
 

@@ -12,7 +12,7 @@ UI library completed and formalised, so finally time to put that live! [shelving
 
 Built with Shelving _itself_. It extracts, it organises.
 
-Built something like this with Gatsby years ago, when that was good, then Gatsby went away. Considered Astro, but honestly it's faster now to just do your own.
+Built something like this with Gatsby years ago, when that was good, then Gatsby went away :') Considered Astro, but honestly it's faster now to just do your own.
 
 ## Does
 

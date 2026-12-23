@@ -22,7 +22,7 @@ Stars for bold, underscores for italics. Obvious, and how Markdown-ish things li
 
 ## 3. Fewer deps
 
-Markdown parsers tend to be weirdly big, and bring deps of their own.
+Markdown parsers tend to be weirdly big, and bring deps of their own. Shelving's needs nothing but React :o
 
 ## 4. Custom syntax!
 

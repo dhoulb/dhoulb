@@ -35,7 +35,7 @@ summary: One or two sentences for the card and under the title.
 
 Images go in `src/articles/images/`, on a line of their own: `![Alt text](images/name.webp)`. The build copies them into `/_site/` with a hash in the name.
 
-Keep articles short and in Dave's voice. Some articles are still demo content, marked "Demo article" at the top.
+Write every article with the `write-like-dave` skill (`.claude/skills/write-like-dave/SKILL.md`). Agreed wording rules go in that file. Some articles are still demo content, marked "Demo article" at the top.
 
 ## Design
 
