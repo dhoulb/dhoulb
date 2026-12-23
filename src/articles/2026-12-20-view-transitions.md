@@ -20,13 +20,13 @@ The tabs in Trajectory were the hardest bit, so they got their own article: [Nat
 
 ## The Safari bug
 
-iOS Safari has a bug: content that slid in doesn't slide out later.
+iOS Safari 26 has a bug, and [we filed it with WebKit](https://bugs.webkit.org/show_bug.cgi?id=332310).
 
-When an element is only on one side of a transition (it enters, or it leaves), Safari also starts the animation on the missing image. Then it won't start an animation with the same name on that image again. So when the element later leaves for real, it doesn't slide out, it just disappears.
+Three panels sliding with one class for both directions. 1 to 2 is fine. 2 to 3, panel 2 just vanishes with no slide. 3 to 1 doesn't slide at all. Chrome is right the whole way.
+
+It looks like Safari runs the animation on the empty "old" image when something only enters, then won't run the same animation on that name again. So later, when it leaves for real, nothing happens.
 
 How to avoid it:
 
-- Make a copy of each keyframe with its own name (we add `-only`), and use it with `:only-child` when the element is on one side only. A new name means Safari runs it.
-- Put one `<ViewTransition>` around all your pages, not one inside each page. With one per page Safari loses the exit animation.
-- If old content "echoes" on iOS, look for margins that change between pages (a `:first-child` rule is the usual one). `contain: paint` can fix it.
-- Write `animation-name` and friends as longhands. Some build tools rename the name in a shorthand with a `var()` in it, and some don't.
+- Simplest, for most sites: use separate enter and exit classes. That fixes everything.
+- If you're a library with one class per slide (like Shelving): keep the plain rules, and add `:only-child` rules that use copies of the keyframes under new names. Only the `:only-child` rules isn't enough, as content updates then crossfade.
