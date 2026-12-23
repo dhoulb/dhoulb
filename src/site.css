@@ -1,4 +1,10 @@
-/* Fonts: Knewave for the chunky painted headings, Space Mono for the receipt print. */
+/* Fonts: Knewave for the chunky painted headings, Space Mono for the receipt print, Inter for body text. */
+@font-face {
+	font-family: "Inter";
+	src: url("./fonts/inter.woff2") format("woff2");
+	font-weight: 400 700;
+	font-display: swap;
+}
 @font-face {
 	font-family: "Knewave";
 	src: url("./fonts/knewave.woff2") format("woff2");
@@ -29,7 +35,7 @@
 	--card: #f3ede3;
 	--paint: "Knewave", "Arial Black", Impact, sans-serif;
 	--mono: "Space Mono", ui-monospace, Menlo, monospace;
-	--sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 	--ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 

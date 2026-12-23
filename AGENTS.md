@@ -40,7 +40,7 @@ The articles there now are demo content, marked "Demo article" at the top.
 - Background: orange dots on springs (`src/components/Dots.tsx`). They dodge the pointer, rock in a slow swell, and soft yellow ripples roll across by themselves. Hovering a link sends a ripple from the pointer.
 - Home: a white receipt with torn top and bottom (`<Receipt>`, a seeded `clip-path`), then the latest articles on dot grid card (`.cardstock`).
 - Article: a strip of receipt (`<Masthead>`), then the article on a big sheet of dot grid card, then more articles.
-- Fonts: Knewave (paint headings), Space Mono (receipt print), system sans for body text. Inlined in the CSS.
+- Fonts: Knewave (paint headings), Space Mono (receipt print), Inter for body text. Inlined in the CSS.
 - View transitions: React `<ViewTransition>` with shared names. The receipt, photo, name, and each article's card and title morph into place on the next page. See "View transitions" in `src/site.css`.
 
 ## Deploy
