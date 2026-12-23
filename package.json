@@ -1,17 +1,24 @@
 {
-  "name": "dhoulb",
-  "type": "module",
-  "private": true,
-  "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "deploy": "astro build && wrangler deploy"
-  },
-  "dependencies": {
-    "astro": "^7.4.1"
-  },
-  "devDependencies": {
-    "wrangler": "^4.151.3"
-  }
+	"name": "dhoulb",
+	"type": "module",
+	"private": true,
+	"scripts": {
+		"dev": "bun --title=site run dev.ts",
+		"build": "bun build.ts",
+		"check": "tsc --noEmit",
+		"deploy": "bun run build && wrangler deploy"
+	},
+	"dependencies": {
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"shelving": "1.370.0"
+	},
+	"devDependencies": {
+		"@heroicons/react": "^2.2.0",
+		"@types/bun": "^1.5.0",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
+		"typescript": "^7.1.2",
+		"wrangler": "^4.151.3"
+	}
 }

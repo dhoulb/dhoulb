@@ -1,0 +1,543 @@
+/* Fonts: Knewave for the chunky painted headings, Space Mono for the receipt print. */
+@font-face {
+	font-family: "Knewave";
+	src: url("./fonts/knewave.woff2") format("woff2");
+	font-weight: 400;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Space Mono";
+	src: url("./fonts/space-mono.woff2") format("woff2");
+	font-weight: 400;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Space Mono";
+	src: url("./fonts/space-mono-bold.woff2") format("woff2");
+	font-weight: 700;
+	font-display: swap;
+}
+
+:root {
+	--night: #140b05;
+	--cream: #fff4ea;
+	--orange: #ff8a1f;
+	--yellow: #ffc82e;
+	--ink: #1d120a;
+	--ink-soft: #5a4636;
+	--paper: #fffefb;
+	--card: #f3ede3;
+	--paint: "Knewave", "Arial Black", Impact, sans-serif;
+	--mono: "Space Mono", ui-monospace, Menlo, monospace;
+	--sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+* {
+	box-sizing: border-box;
+}
+html {
+	background: var(--night);
+	color: var(--cream);
+	font-family: var(--sans);
+	-webkit-text-size-adjust: 100%;
+	-webkit-tap-highlight-color: transparent;
+}
+body {
+	margin: 0;
+	min-height: 100vh;
+	min-height: 100dvh;
+}
+img {
+	-webkit-user-drag: none;
+}
+h1,
+h2,
+h3,
+.paint {
+	text-wrap: balance;
+}
+p,
+li {
+	text-wrap: pretty;
+}
+
+/* The painted headings: thick brush letters, tight lines. */
+.paint {
+	font-family: var(--paint);
+	font-weight: 400;
+	letter-spacing: 0.01em;
+	line-height: 0.98;
+}
+
+/* Background dots (`<Dots>`). */
+#dots {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	display: block;
+	z-index: 0;
+	pointer-events: none;
+}
+main {
+	position: relative;
+	z-index: 1;
+	padding: max(40px, env(safe-area-inset-top)) 20px max(64px, env(safe-area-inset-bottom));
+}
+
+/* Receipt paper (`<Receipt>`): white, flat at the sides, torn top and bottom by its `clip-path`. */
+.receipt-shadow {
+	filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.25)) drop-shadow(0 18px 28px rgb(0 0 0 / 0.5));
+}
+.receipt {
+	position: relative;
+	background:
+		linear-gradient(90deg, rgb(0 0 0 / 0.035), transparent 6%, transparent 94%, rgb(0 0 0 / 0.035)),
+		linear-gradient(180deg, #fff, var(--paper) 40%, #fbf8f1);
+	color: var(--ink);
+	font-family: var(--mono);
+	font-size: 0.86rem;
+	line-height: 1.5;
+}
+.receipt hr {
+	margin: 0;
+	border: none;
+	border-top: 2px dashed rgb(29 18 10 / 0.35);
+	align-self: stretch;
+}
+
+/* Home page. */
+.home {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 72px;
+	max-width: 1100px;
+	margin: 0 auto;
+}
+.receipt-home {
+	width: min(380px, 100%);
+}
+.receipt-home .receipt {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 18px;
+	padding: 34px 28px 30px;
+	text-align: center;
+}
+.receipt-line {
+	display: flex;
+	justify-content: space-between;
+	align-self: stretch;
+	margin: 0;
+	font-size: 0.75rem;
+	letter-spacing: 0.08em;
+	color: var(--ink-soft);
+	text-transform: uppercase;
+}
+.receipt-total {
+	font-size: 0.9rem;
+	font-weight: 700;
+	color: var(--ink);
+}
+.receipt-thanks {
+	margin: -6px 0 0;
+	font-size: 0.72rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--ink-soft);
+}
+.barcode {
+	align-self: stretch;
+	height: 44px;
+	margin: 0 12px;
+	background: repeating-linear-gradient(
+		90deg,
+		var(--ink) 0 2px,
+		transparent 2px 4px,
+		var(--ink) 4px 5px,
+		transparent 5px 8px,
+		var(--ink) 8px 11px,
+		transparent 11px 12px,
+		var(--ink) 12px 13px,
+		transparent 13px 16px,
+		var(--ink) 16px 17px,
+		transparent 17px 20px,
+		var(--ink) 20px 23px,
+		transparent 23px 25px
+	);
+	opacity: 0.85;
+}
+.name {
+	margin: -2px 0 0;
+	color: var(--ink);
+	font-size: clamp(2.6rem, 11vw, 3.4rem);
+}
+.tagline {
+	margin: -8px 0 0;
+	font-size: 0.85rem;
+	color: var(--ink-soft);
+}
+
+/* Links on the receipt, printed like line items. */
+.items {
+	display: flex;
+	flex-direction: column;
+	align-self: stretch;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.items a {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	padding: 7px 10px;
+	margin: 0 -10px;
+	color: var(--ink);
+	font-weight: 700;
+	font-size: 0.95rem;
+	text-decoration: none;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	border-radius: 3px;
+	transition:
+		background-color 0.2s,
+		color 0.2s;
+}
+.items .leader {
+	flex: 1;
+	border-bottom: 2px dotted rgb(29 18 10 / 0.35);
+	transform: translateY(-4px);
+}
+.items a:hover,
+.items a:focus-visible {
+	background: var(--orange);
+	color: var(--night);
+	outline: none;
+}
+.items a:hover .leader,
+.items a:focus-visible .leader {
+	border-color: rgb(20 11 5 / 0.5);
+}
+
+/* Photo that spins to the DH logo when the receipt is hovered. */
+.avatar {
+	perspective: 800px;
+}
+.avatar img {
+	display: block;
+	width: 144px;
+	height: 144px;
+	border-radius: 50%;
+	object-fit: cover;
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+}
+.avatar-small img {
+	width: 56px;
+	height: 56px;
+}
+.flip {
+	position: relative;
+	transform-style: preserve-3d;
+	/* Overshoot easing gives a slight overspin, then settles back. */
+	transition: transform 1.6s cubic-bezier(0.3, 1.15, 0.5, 1);
+	/* Keep the 3D layers alive after the spin ends, or Safari briefly shows the back of the photo. */
+	will-change: transform;
+}
+.flip > picture {
+	display: block;
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+	transform: rotateX(0deg) translateZ(1px);
+}
+.flip .back {
+	position: absolute;
+	inset: 0;
+	transform: rotateX(180deg) translateZ(1px);
+}
+.receipt:hover .flip {
+	transform: rotateX(900deg);
+}
+
+/* Dot grid card stock: articles sit on it, on the home page and on their own page. */
+.cardstock {
+	position: relative;
+	background-color: var(--card);
+	background-image:
+		radial-gradient(circle, rgb(90 60 30 / 0.24) 1.1px, transparent 1.6px),
+		linear-gradient(160deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 55%);
+	background-size:
+		18px 18px,
+		100% 100%;
+	background-position:
+		9px 9px,
+		0 0;
+	color: var(--ink);
+	border-radius: 4px;
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.7),
+		0 1px 1px rgb(0 0 0 / 0.25),
+		0 10px 18px -6px rgb(0 0 0 / 0.5),
+		0 32px 60px -18px rgb(0 0 0 / 0.65);
+}
+
+/* Section heading over the dots: big paint, cream with an orange shadow like a second coat. */
+.latest {
+	width: 100%;
+}
+.latest h2 {
+	margin: 0 0 28px;
+	text-align: center;
+	color: var(--cream);
+	font-size: clamp(2.6rem, 8vw, 3.6rem);
+	text-shadow: 3px 3px 0 var(--orange);
+}
+.cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+	gap: 36px 32px;
+}
+
+/* One article card (`<ArticleCard>`), tilted a little, straightening when hovered. */
+.card-link {
+	display: block;
+	color: inherit;
+	text-decoration: none;
+	transform: rotate(var(--tilt, 0deg));
+	transition: transform 0.35s var(--ease);
+}
+.card-link:hover,
+.card-link:focus-visible {
+	transform: rotate(0deg) translateY(-6px) scale(1.02);
+	outline: none;
+}
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	height: 100%;
+	padding: 22px 24px 26px;
+}
+.card h3 {
+	margin: 0;
+	font-size: 1.85rem;
+	color: var(--ink);
+}
+.card .summary {
+	margin: 0;
+	font-size: 0.98rem;
+	line-height: 1.5;
+	color: var(--ink-soft);
+}
+.meta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 0;
+	font-family: var(--mono);
+	font-size: 0.75rem;
+	color: var(--ink-soft);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+/* A rubber stamp for the kind of article. */
+.stamp {
+	display: inline-block;
+	padding: 2px 8px;
+	border: 2px solid currentcolor;
+	border-radius: 4px;
+	font-family: var(--mono);
+	font-weight: 700;
+	font-size: 0.72rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	transform: rotate(-3deg);
+	mix-blend-mode: multiply;
+}
+.stamp-win {
+	color: #e5650c;
+}
+.stamp-made {
+	color: #2f4fa8;
+}
+
+/* Article page: a strip of receipt at the top, then the article on a big sheet of card. */
+.article-page {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 40px;
+	max-width: 1100px;
+	margin: 0 auto;
+}
+.receipt-masthead {
+	max-width: 100%;
+}
+.masthead-link {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 20px 22px;
+	color: var(--ink);
+	text-decoration: none;
+}
+.masthead-link .name {
+	margin: 0;
+	font-size: clamp(1.5rem, 7vw, 1.9rem);
+	white-space: nowrap;
+}
+.masthead-link:hover .flip {
+	transform: rotateX(900deg);
+}
+.sheet {
+	width: min(780px, 100%);
+	padding: clamp(28px, 6vw, 64px) clamp(22px, 7vw, 72px) clamp(36px, 7vw, 72px);
+	transform: rotate(-0.4deg);
+}
+.sheet h1 {
+	margin: 22px 0 16px;
+	font-size: clamp(2.6rem, 8vw, 4.2rem);
+	color: var(--ink);
+}
+.sheet .lead {
+	margin: 0 0 28px;
+	font-size: 1.2rem;
+	line-height: 1.5;
+	color: var(--ink-soft);
+}
+.not-found a {
+	color: #c4500a;
+	font-weight: 700;
+}
+
+/* Article text. */
+.prose {
+	font-size: 1.08rem;
+	line-height: 1.7;
+	color: var(--ink);
+}
+.prose > :first-child {
+	margin-top: 0;
+}
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose pre {
+	margin: 0 0 1.1em;
+}
+.prose h2,
+.prose h3 {
+	margin: 1.6em 0 0.5em;
+	font-family: var(--paint);
+	font-weight: 400;
+	line-height: 1.05;
+}
+.prose h2 {
+	font-size: 2rem;
+}
+.prose h3 {
+	font-size: 1.5rem;
+}
+.prose ul,
+.prose ol {
+	padding-left: 1.4em;
+}
+.prose li {
+	margin: 0.25em 0;
+}
+.prose li::marker {
+	color: #e5650c;
+	font-weight: 700;
+}
+.prose a {
+	color: #c4500a;
+	font-weight: 600;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 3px;
+}
+.prose blockquote {
+	padding: 4px 0 4px 20px;
+	border-left: 4px solid var(--orange);
+	font-size: 1.2rem;
+	font-style: italic;
+	color: var(--ink-soft);
+}
+.prose code {
+	padding: 1px 5px;
+	border-radius: 3px;
+	background: rgb(29 18 10 / 0.08);
+	font-family: var(--mono);
+	font-size: 0.88em;
+}
+.prose pre {
+	padding: 16px 18px;
+	overflow-x: auto;
+	border-radius: 4px;
+	background: var(--ink);
+	color: var(--cream);
+}
+.prose pre code {
+	padding: 0;
+	background: none;
+}
+.prose em:only-child {
+	color: var(--ink-soft);
+}
+
+/* View transitions: React starts one for each page change (shelving `<Navigation>`).
+ * - The receipt, the photo, the name, and each article's card and title have shared names (`share="morph"`), so they glide
+ *   and stretch into their place on the next page.
+ * - Sections with no partner on the other page fade and drift (`enter="page-in"`, `exit="page-out"`).
+ * - The root is the new page, live, with no animation, so the dots behind keep moving under the change. */
+::view-transition-old(root) {
+	display: none;
+}
+::view-transition-new(root) {
+	animation: none;
+}
+::view-transition-group(.morph) {
+	animation-duration: 0.6s;
+	animation-timing-function: var(--ease);
+}
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+	animation-duration: 0.6s;
+	animation-timing-function: var(--ease);
+}
+::view-transition-old(.page-out) {
+	animation: page-out 0.3s ease-in both;
+}
+::view-transition-new(.page-in) {
+	animation: page-in 0.5s var(--ease) 0.15s both;
+}
+@keyframes page-out {
+	to {
+		opacity: 0;
+		transform: translateY(16px) scale(0.98);
+	}
+}
+@keyframes page-in {
+	from {
+		opacity: 0;
+		transform: translateY(32px);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.flip,
+	.card-link {
+		transition: none;
+	}
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
+	}
+}

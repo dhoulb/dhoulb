@@ -1,15 +1,47 @@
 # dhoulb.com
 
-Personal site for Dave Houlbrooke. Built with [Astro](https://astro.build). Hosted on Cloudflare Workers (static assets).
+Personal site for Dave Houlbrooke. No framework: React pages rendered to static HTML by a small Bun script, the same way as the Trajectory marketing site (`trajectory-fit/trajectory`, `site/`). Uses [Shelving](https://github.com/dhoulb/shelving) for `<App>`, `<Navigation>`, `<Router>`, `<Page>` and `<Markup>`. Hosted on Cloudflare Workers (static assets).
 
 ## Commands
 
-| Command          | Action                                  |
-| ---------------- | --------------------------------------- |
-| `bun install`    | Install dependencies                    |
-| `bun run dev`    | Start local dev server at `localhost:4321` |
-| `bun run build`  | Build the site to `./dist/`             |
-| `bun run deploy` | Build and deploy to Cloudflare          |
+| Command          | Action                                                   |
+| ---------------- | -------------------------------------------------------- |
+| `bun install`    | Install dependencies                                     |
+| `bun run dev`    | Build, serve at `localhost:4321`, rebuild on change      |
+| `bun run build`  | Build the site to `./dist/`                              |
+| `bun run check`  | Type check                                               |
+| `bun run deploy` | Build and deploy to Cloudflare                           |
+
+## How it's built
+
+- `build.ts` reads `src/articles/*.md`, bundles `client.tsx` for the browser, bundles `render.tsx` for Bun, and renders every page.
+- `/` is `dist/index.html`. `/article/{id}` is `dist/article/{id}.html`, which Cloudflare serves with no trailing slash. Anything else gets `dist/404.html`.
+- Every page has all the articles as JSON in `<script id="site-articles">`. `client.tsx` hydrates with it, then shelving's `<Navigation>` swaps pages with no reload.
+- `public/` is copied to `dist/` as it is.
+
+## Articles
+
+One Markdown file each in `src/articles/`. Front matter:
+
+```
+---
+id: first-7a          # URL: /article/first-7a
+title: Sent my first 7a
+kind: win             # win (Little win) or made (Made it)
+date: 2026-11-30
+summary: One or two sentences for the card and under the title.
+---
+```
+
+The articles there now are demo content, marked "Demo article" at the top.
+
+## Design
+
+- Background: orange dots on springs (`src/components/Dots.tsx`). They dodge the pointer, rock in a slow swell, and soft yellow ripples roll across by themselves. Hovering a link sends a ripple from the pointer.
+- Home: a white receipt with torn top and bottom (`<Receipt>`, a seeded `clip-path`), then the latest articles on dot grid card (`.cardstock`).
+- Article: a strip of receipt (`<Masthead>`), then the article on a big sheet of dot grid card, then more articles.
+- Fonts: Knewave (paint headings), Space Mono (receipt print), system sans for body text. Inlined in the CSS.
+- View transitions: React `<ViewTransition>` with shared names. The receipt, photo, name, and each article's card and title morph into place on the next page. See "View transitions" in `src/site.css`.
 
 ## Deploy
 
