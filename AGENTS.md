@@ -27,20 +27,22 @@ One Markdown file each in `src/articles/`. Front matter:
 ---
 id: first-7a          # URL: /article/first-7a
 title: Sent my first 7a
-kind: win             # win (Little win) or made (Made it)
+tag: Work             # Work, Thoughts, Experiments or Life
 date: 2026-11-30
 summary: One or two sentences for the card and under the title.
 ---
 ```
 
-The articles there now are demo content, marked "Demo article" at the top.
+Images go in `src/articles/images/`, on a line of their own: `![Alt text](images/name.webp)`. The build copies them into `/_site/` with a hash in the name.
+
+Keep articles short and in Dave's voice. Some articles are still demo content, marked "Demo article" at the top.
 
 ## Design
 
 - Background: orange dots on springs (`src/components/Dots.tsx`). They dodge the pointer, rock in a slow swell, and soft yellow ripples roll across by themselves. Hovering a link sends a ripple from the pointer.
 - Home: a white receipt with torn top and bottom (`<Receipt>`, a seeded `clip-path`), then the latest articles on dot grid card (`.cardstock`).
 - Article: a strip of receipt (`<Masthead>`), then the article on a big sheet of dot grid card, then more articles.
-- Fonts: Knewave (paint headings), Space Mono (receipt print), Inter for body text. Inlined in the CSS.
+- Fonts: Bowlby One SC (all-caps headings), Space Mono (receipt print), Inter for body text. Inlined in the CSS.
 - View transitions: React `<ViewTransition>` with shared names. The receipt, photo, name, and each article's card and title morph into place on the next page. See "View transitions" in `src/site.css`.
 
 ## Deploy

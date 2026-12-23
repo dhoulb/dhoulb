@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import { type ArticleKind, KIND_LABELS } from "../content.js";
+import { type ArticleTag, TAG_LABELS } from "../content.js";
 
-/** A rubber stamp that says what kind of article it is. */
-export function Stamp({ kind }: { readonly kind: ArticleKind }): ReactElement {
-	return <span className={`stamp stamp-${kind}`}>{KIND_LABELS[kind]}</span>;
+/** A rubber stamp with the article's tag. */
+export function Stamp({ tag }: { readonly tag: ArticleTag }): ReactElement {
+	return <span className={`stamp stamp-${tag}`}>{TAG_LABELS[tag]}</span>;
 }

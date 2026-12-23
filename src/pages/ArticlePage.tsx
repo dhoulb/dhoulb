@@ -1,6 +1,6 @@
 import { type ReactElement, ViewTransition } from "react";
-import { Markup } from "shelving/ui/misc/Markup.js";
 import { Page } from "shelving/ui/page/Page.js";
+import { ArticleBody } from "../components/ArticleBody.js";
 import { ArticleCard } from "../components/ArticleCard.js";
 import { Masthead } from "../components/Masthead.js";
 import { Stamp } from "../components/Stamp.js";
@@ -14,7 +14,7 @@ export function ArticlePage({ id }: { readonly id?: string | undefined }): React
 		.filter(a => a.id !== id)
 		.slice(0, 3);
 	if (!article) return <NotFoundPage />;
-	const { title, kind, date, summary, body } = article;
+	const { title, tag, date, summary, body } = article;
 	return (
 		<Page title={`${title} - Dave Houlbrooke`} description={summary}>
 			<div className="article-page">
@@ -22,16 +22,14 @@ export function ArticlePage({ id }: { readonly id?: string | undefined }): React
 				<ViewTransition name={`article-${id}`} share="morph">
 					<article className="cardstock sheet">
 						<p className="meta">
-							<Stamp kind={kind} />
+							<Stamp tag={tag} />
 							<time dateTime={date}>{formatDate(date)}</time>
 						</p>
 						<ViewTransition name={`title-${id}`} share="morph">
 							<h1 className="paint">{title}</h1>
 						</ViewTransition>
 						<p className="lead">{summary}</p>
-						<div className="prose">
-							<Markup>{body}</Markup>
-						</div>
+						<ArticleBody>{body}</ArticleBody>
 					</article>
 				</ViewTransition>
 				{more.length > 0 && (

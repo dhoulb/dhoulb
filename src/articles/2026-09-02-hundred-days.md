@@ -1,7 +1,7 @@
 ---
 id: hundred-days
 title: A hundred days in a row
-kind: win
+tag: Life
 date: 2026-09-02
 summary: I logged some kind of training every day for a hundred days. Most days were small.
 ---

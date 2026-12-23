@@ -7,14 +7,14 @@ import { Stamp } from "./Stamp.js";
  * - The card and the article page's sheet share a view transition name, so the card grows into the page.
  */
 export function ArticleCard({ article }: { readonly article: Article }): ReactElement {
-	const { id, title, kind, date, summary } = article;
+	const { id, title, tag, date, summary } = article;
 	const tilt = (getRandom(getSeed(id))() * 3 - 1.5).toFixed(2);
 	return (
 		<a href={`/article/${id}`} className="card-link" style={{ "--tilt": `${tilt}deg` } as CSSProperties}>
 			<ViewTransition name={`article-${id}`} share="morph">
 				<article className="cardstock card">
 					<p className="meta">
-						<Stamp kind={kind} />
+						<Stamp tag={tag} />
 						<time dateTime={date}>{formatDate(date)}</time>
 					</p>
 					<ViewTransition name={`title-${id}`} share="morph">

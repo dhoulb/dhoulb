@@ -8,12 +8,11 @@
 import { cp, mkdir, mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
-import type { Article, ArticleKind } from "./src/content.js";
+import { type Article, type ArticleTag, TAGS } from "./src/content.js";
 
 const ROOT = import.meta.dir;
 const OUT = join(ROOT, "dist");
 const ASSETS = "_site";
-const KINDS: readonly ArticleKind[] = ["win", "made"];
 
 interface RenderModule {
 	readonly renderSite: (
@@ -31,7 +30,7 @@ export async function buildSite(outdir = OUT, root = new URL("https://dhoulb.com
 	await mkdir(join(outdir, ASSETS), { recursive: true });
 	await cp(join(ROOT, "public"), outdir, { recursive: true });
 
-	const articles = await readArticles();
+	const articles = await Promise.all((await readArticles()).map(async a => ({ ...a, body: await buildImages(a.body, outdir) })));
 
 	const temp = await mkdtemp(join(tmpdir(), "site-"));
 	try {
@@ -68,7 +67,7 @@ export async function buildSite(outdir = OUT, root = new URL("https://dhoulb.com
 
 /**
  * Read `src/articles/*.md`, newest first.
- * - Front matter needs `id` (the URL: `/article/{id}`), `title`, `kind` (`win` or `made`), `date` (`YYYY-MM-DD`) and `summary`.
+ * - Front matter needs `id` (the URL: `/article/{id}`), `title`, `tag` (`Work`, `Thoughts`, `Experiments` or `Life`), `date` (`YYYY-MM-DD`) and `summary`.
  */
 async function readArticles(): Promise<Article[]> {
 	const dir = join(ROOT, "src/articles");
@@ -85,11 +84,11 @@ async function readArticles(): Promise<Article[]> {
 				if (typeof value !== "string" && typeof value !== "number") throw new Error(`Build: ${file} needs "${field}" in its front matter`);
 				return String(value);
 			};
-			const kind = get("kind") as ArticleKind;
-			if (!KINDS.includes(kind)) throw new Error(`Build: ${file} has kind "${kind}", which must be one of ${KINDS.join(", ")}`);
+			const tag = get("tag").toLowerCase() as ArticleTag;
+			if (!TAGS.includes(tag)) throw new Error(`Build: ${file} has tag "${tag}", which must be one of ${TAGS.join(", ")}`);
 			const date = get("date");
 			if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`Build: ${file} has date "${date}", which must be YYYY-MM-DD`);
-			return { id: get("id"), title: get("title"), kind, date, summary: get("summary"), body: (match[2] ?? "").trim() };
+			return { id: get("id"), title: get("title"), tag, date, summary: get("summary"), body: (match[2] ?? "").trim() };
 		}),
 	);
 	const ids = new Set<string>();
@@ -98,6 +97,24 @@ async function readArticles(): Promise<Article[]> {
 		ids.add(id);
 	}
 	return articles.sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/**
+ * Copy each image an article names with a relative path (`![Alt](images/name.webp)`) into `/_site/` with a hash in its
+ * name, and point the body at the copy. The path is relative to `src/articles/`, so images show on GitHub too.
+ */
+async function buildImages(body: string, outdir: string): Promise<string> {
+	let result = body;
+	for (const [, src] of body.matchAll(/!\[[^\]\n]*\]\(([^)\s]+)\)/g)) {
+		if (!src || /^[a-z]+:|^\//.test(src)) continue;
+		const file = Bun.file(join(ROOT, "src/articles", src));
+		if (!(await file.exists())) throw new Error(`Build: image ${src} does not exist`);
+		const bytes = await file.bytes();
+		const out = `/${ASSETS}/${basename(src).replace(/(\.\w+)$/, `-${Bun.hash(bytes).toString(36)}$1`)}`;
+		await Bun.write(join(outdir, out), bytes);
+		result = result.replaceAll(`](${src})`, `](${out})`);
+	}
+	return result;
 }
 
 if (import.meta.main) await buildSite();

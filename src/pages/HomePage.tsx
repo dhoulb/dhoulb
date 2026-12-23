@@ -45,7 +45,7 @@ export function HomePage(): ReactElement {
 							<span>Articles</span>
 							<span>{articles.length}</span>
 						</p>
-						<p className="receipt-thanks">Thank you, come again</p>
+						<p className="receipt-thanks">Thank you ❤</p>
 						<div className="barcode" aria-hidden="true" />
 					</Receipt>
 				</ViewTransition>

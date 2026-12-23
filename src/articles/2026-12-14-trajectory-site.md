@@ -1,7 +1,7 @@
 ---
 id: trajectory-site
 title: Trajectory's new website went live
-kind: win
+tag: Work
 date: 2026-12-14
 summary: The marketing site moved to its own domain, with a page for every kind of person who might use the app.
 ---

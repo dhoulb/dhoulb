@@ -1,4 +1,4 @@
-/* Fonts: Knewave for the chunky painted headings, Space Mono for the receipt print, Inter for body text. */
+/* Fonts: Bowlby One SC for the blocky all-caps headings, Space Mono for the receipt print, Inter for body text. */
 @font-face {
 	font-family: "Inter";
 	src: url("./fonts/inter.woff2") format("woff2");
@@ -6,8 +6,8 @@
 	font-display: swap;
 }
 @font-face {
-	font-family: "Knewave";
-	src: url("./fonts/knewave.woff2") format("woff2");
+	font-family: "Bowlby One SC";
+	src: url("./fonts/bowlby-one-sc.woff2") format("woff2");
 	font-weight: 400;
 	font-display: swap;
 }
@@ -33,7 +33,7 @@
 	--ink-soft: #5a4636;
 	--paper: #fffefb;
 	--card: #f3ede3;
-	--paint: "Knewave", "Arial Black", Impact, sans-serif;
+	--paint: "Bowlby One SC", "Arial Black", Impact, sans-serif;
 	--mono: "Space Mono", ui-monospace, Menlo, monospace;
 	--sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 	--ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -68,12 +68,13 @@ li {
 	text-wrap: pretty;
 }
 
-/* The painted headings: thick brush letters, tight lines. */
+/* The headings: blocky poster capitals, tight lines. */
 .paint {
 	font-family: var(--paint);
 	font-weight: 400;
-	letter-spacing: 0.01em;
-	line-height: 0.98;
+	text-transform: uppercase;
+	letter-spacing: 0;
+	line-height: 1;
 }
 
 /* Background dots (`<Dots>`). */
@@ -149,11 +150,12 @@ main {
 	color: var(--ink);
 }
 .receipt-thanks {
-	margin: -6px 0 0;
-	font-size: 0.72rem;
+	margin: -4px 0 0;
+	font-size: 0.85rem;
+	font-weight: 700;
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
-	color: var(--ink-soft);
+	color: var(--ink);
 }
 .barcode {
 	align-self: stretch;
@@ -179,7 +181,7 @@ main {
 .name {
 	margin: -2px 0 0;
 	color: var(--ink);
-	font-size: clamp(2.6rem, 11vw, 3.4rem);
+	font-size: clamp(2.1rem, 9vw, 2.5rem);
 }
 .tagline {
 	margin: -8px 0 0;
@@ -300,7 +302,7 @@ main {
 	margin: 0 0 28px;
 	text-align: center;
 	color: var(--cream);
-	font-size: clamp(2.6rem, 8vw, 3.6rem);
+	font-size: clamp(2.2rem, 7vw, 3rem);
 	text-shadow: 3px 3px 0 var(--orange);
 }
 .cards {
@@ -331,7 +333,8 @@ main {
 }
 .card h3 {
 	margin: 0;
-	font-size: 1.85rem;
+	font-size: 1.45rem;
+	line-height: 1.05;
 	color: var(--ink);
 }
 .card .summary {
@@ -353,7 +356,7 @@ main {
 	letter-spacing: 0.06em;
 }
 
-/* A rubber stamp for the kind of article. */
+/* A rubber stamp with the article's tag. */
 .stamp {
 	display: inline-block;
 	padding: 2px 8px;
@@ -367,11 +370,17 @@ main {
 	transform: rotate(-3deg);
 	mix-blend-mode: multiply;
 }
-.stamp-win {
+.stamp-work {
 	color: #e5650c;
 }
-.stamp-made {
+.stamp-thoughts {
 	color: #2f4fa8;
+}
+.stamp-experiments {
+	color: #1f8a5b;
+}
+.stamp-life {
+	color: #d23a6e;
 }
 
 /* Article page: a strip of receipt at the top, then the article on a big sheet of card. */
@@ -396,7 +405,7 @@ main {
 }
 .masthead-link .name {
 	margin: 0;
-	font-size: clamp(1.5rem, 7vw, 1.9rem);
+	font-size: clamp(1.2rem, 5.6vw, 1.5rem);
 	white-space: nowrap;
 }
 .masthead-link:hover .flip {
@@ -409,7 +418,8 @@ main {
 }
 .sheet h1 {
 	margin: 22px 0 16px;
-	font-size: clamp(2.6rem, 8vw, 4.2rem);
+	font-size: clamp(2.1rem, 7vw, 3.4rem);
+	line-height: 1.02;
 	color: var(--ink);
 }
 .sheet .lead {
@@ -444,13 +454,14 @@ main {
 	margin: 1.6em 0 0.5em;
 	font-family: var(--paint);
 	font-weight: 400;
+	text-transform: uppercase;
 	line-height: 1.05;
 }
 .prose h2 {
-	font-size: 2rem;
+	font-size: 1.5rem;
 }
 .prose h3 {
-	font-size: 1.5rem;
+	font-size: 1.2rem;
 }
 .prose ul,
 .prose ol {
@@ -493,6 +504,36 @@ main {
 .prose pre code {
 	padding: 0;
 	background: none;
+}
+/* An image in an article, stuck onto the card like a photo, with a strip of tape. */
+.prose .photo {
+	position: relative;
+	margin: 1.6em -8px 1.8em;
+	padding: 8px;
+	background: #fff;
+	box-shadow:
+		0 1px 2px rgb(0 0 0 / 0.2),
+		0 12px 24px -10px rgb(0 0 0 / 0.45);
+	transform: rotate(-0.6deg);
+}
+.prose .photo:nth-of-type(even) {
+	transform: rotate(0.7deg);
+}
+.prose .photo::before {
+	content: "";
+	position: absolute;
+	top: -12px;
+	left: 50%;
+	width: 110px;
+	height: 26px;
+	background: rgb(255 214 120 / 0.55);
+	transform: translateX(-50%) rotate(-2deg);
+	box-shadow: 0 1px 2px rgb(0 0 0 / 0.1);
+}
+.prose .photo img {
+	display: block;
+	width: 100%;
+	height: auto;
 }
 .prose em:only-child {
 	color: var(--ink-soft);

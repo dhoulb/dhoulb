@@ -1,13 +1,16 @@
 import { createContext, use } from "react";
 
-/** What an article is about: a little win, or a thing I made. */
-export type ArticleKind = "win" | "made";
+/** What an article is about. */
+export type ArticleTag = "work" | "thoughts" | "experiments" | "life";
+
+/** Every tag, in the order they are listed. */
+export const TAGS: readonly ArticleTag[] = ["work", "thoughts", "experiments", "life"];
 
 /** One article at `/article/{id}`, from a Markdown file in `src/articles/`. */
 export interface Article {
 	readonly id: string;
 	readonly title: string;
-	readonly kind: ArticleKind;
+	readonly tag: ArticleTag;
 	/** Date in `YYYY-MM-DD` form. */
 	readonly date: string;
 	/** One or two sentences, shown on the card and under the title. */
@@ -27,9 +30,11 @@ export function useArticle(id: string | undefined): Article | undefined {
 	return useArticles().find(a => a.id === id);
 }
 
-export const KIND_LABELS: { readonly [K in ArticleKind]: string } = {
-	win: "Little win",
-	made: "Made it",
+export const TAG_LABELS: { readonly [K in ArticleTag]: string } = {
+	work: "Work",
+	thoughts: "Thoughts",
+	experiments: "Experiments",
+	life: "Life",
 };
 
 /** `2026-12-23` as `23 Dec 2026`. Written by hand, so the server and the browser always agree. */

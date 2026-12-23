@@ -1,23 +1,31 @@
 ---
 id: shelving-markup
-title: A Markdown parser that fits in my head
-kind: made
+title: Why I wrote my own Markdown parser
+tag: Thoughts
 date: 2026-11-12
-summary: Shelving's markup parser now renders straight to React elements, with rules you can add one at a time.
+summary: Writing a Markdown parser is a rite of passage. Mine also fixes the bits of Markdown I think are wrong.
 ---
 
-_Demo article. Real words coming soon._
+Shelving has its own Markdown parser. This page is rendered with it. Four reasons why.
 
-I wanted Markdown in my apps without pulling in a big library, so Shelving has its own small parser.
+## 1. It's a rite of passage
 
-## Why bother
+Every developer writes a Markdown parser at some point. This is mine.
 
-- Each rule is a regular expression and a render function.
-- It renders to React elements, not HTML strings, so there's nothing to sanitise.
-- You can add a rule for anything: mentions, images, little badges.
+## 2. Strong isn't "double emphasis"
 
-```
-const rules = [IMAGE_RULE, ...MARKUP_RULES];
-```
+In Markdown, `*one star*` and `_underscores_` both mean italic, and bold is just _more_ italic. That never made sense to me.
 
-This article is rendered with it.
+![In Markdown, stars and underscores both mean italic, and bold is double emphasis. In Shelving, stars are always bold and underscores are always italic.](images/markup-emphasis.webp)
+
+Stars are bold. Underscores are italic. That's it. It's how WhatsApp and Slack already work, so people type it without thinking.
+
+## 3. Fewer dependencies
+
+Markdown parsers are weirdly big, and lots of them bring dependencies of their own. Shelving's is a few small rules with no dependencies at all.
+
+## 4. My own syntax
+
+Each rule is a regular expression and a function that returns React elements. So adding new syntax is easy. In my projects a `#tag` becomes a link, and a tag on a line of its own becomes a card.
+
+![A #tag in a sentence becomes a link. A #tag on its own line becomes a card.](images/markup-tags.webp)
