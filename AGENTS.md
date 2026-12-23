@@ -27,7 +27,7 @@ One Markdown file each in `src/articles/`. Front matter:
 ---
 id: first-7a          # URL: /article/first-7a
 title: Sent my first 7a
-tag: Work             # Work, Thoughts, Experiments or Life
+tag: Work             # Work, Wins, Thoughts, Experiments or Life
 date: 2026-11-30
 summary: One or two sentences for the card and under the title.
 ---

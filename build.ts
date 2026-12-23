@@ -67,7 +67,7 @@ export async function buildSite(outdir = OUT, root = new URL("https://dhoulb.com
 
 /**
  * Read `src/articles/*.md`, newest first.
- * - Front matter needs `id` (the URL: `/article/{id}`), `title`, `tag` (`Work`, `Thoughts`, `Experiments` or `Life`), `date` (`YYYY-MM-DD`) and `summary`.
+ * - Front matter needs `id` (the URL: `/article/{id}`), `title`, `tag` (`Work`, `Wins`, `Thoughts`, `Experiments` or `Life`), `date` (`YYYY-MM-DD`) and `summary`.
  */
 async function readArticles(): Promise<Article[]> {
 	const dir = join(ROOT, "src/articles");
@@ -100,7 +100,7 @@ async function readArticles(): Promise<Article[]> {
 }
 
 /**
- * Copy each image an article names with a relative path (`![Alt](images/name.webp)`) into `/_site/` with a hash in its
+ * Copy each image or video an article names with a relative path (`![Alt](images/name.webp)`) into `/_site/` with a hash in its
  * name, and point the body at the copy. The path is relative to `src/articles/`, so images show on GitHub too.
  */
 async function buildImages(body: string, outdir: string): Promise<string> {
@@ -109,12 +109,24 @@ async function buildImages(body: string, outdir: string): Promise<string> {
 		if (!src || /^[a-z]+:|^\//.test(src)) continue;
 		const file = Bun.file(join(ROOT, "src/articles", src));
 		if (!(await file.exists())) throw new Error(`Build: image ${src} does not exist`);
-		const bytes = await file.bytes();
-		const out = `/${ASSETS}/${basename(src).replace(/(\.\w+)$/, `-${Bun.hash(bytes).toString(36)}$1`)}`;
-		await Bun.write(join(outdir, out), bytes);
+		let out = await copyAsset(file, outdir);
+		// A video needs a poster: the image next to it with the same name (`clip.mp4` and `clip.webp`).
+		if (src.endsWith(".mp4")) {
+			const poster = Bun.file(join(ROOT, "src/articles", src.replace(/\.mp4$/, ".webp")));
+			if (!(await poster.exists())) throw new Error(`Build: video ${src} needs a poster image with the same name, ending .webp`);
+			out += `?poster=${await copyAsset(poster, outdir)}`;
+		}
 		result = result.replaceAll(`](${src})`, `](${out})`);
 	}
 	return result;
+}
+
+/** Copy a file into `/_site/` with a hash of its bytes in its name, and return its path. */
+async function copyAsset(file: ReturnType<typeof Bun.file>, outdir: string): Promise<string> {
+	const bytes = await file.bytes();
+	const out = `/${ASSETS}/${basename(file.name ?? "asset").replace(/(\.\w+)$/, `-${Bun.hash(bytes).toString(36)}$1`)}`;
+	await Bun.write(join(outdir, out), bytes);
+	return out;
 }
 
 if (import.meta.main) await buildSite();

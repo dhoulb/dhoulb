@@ -373,6 +373,9 @@ main {
 .stamp-work {
 	color: #e5650c;
 }
+.stamp-wins {
+	color: #b8860b;
+}
 .stamp-thoughts {
 	color: #2f4fa8;
 }
@@ -505,6 +508,11 @@ main {
 	padding: 0;
 	background: none;
 }
+/* A phone video is narrow: keep it phone sized, in the middle. */
+.prose .photo:has(video[src*="trajectory"]) {
+	width: min(340px, 100%);
+	margin-inline: auto;
+}
 /* An image in an article, stuck onto the card like a photo, with a strip of tape. */
 .prose .photo {
 	position: relative;
@@ -530,7 +538,8 @@ main {
 	transform: translateX(-50%) rotate(-2deg);
 	box-shadow: 0 1px 2px rgb(0 0 0 / 0.1);
 }
-.prose .photo img {
+.prose .photo img,
+.prose .photo video {
 	display: block;
 	width: 100%;
 	height: auto;

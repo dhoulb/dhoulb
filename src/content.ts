@@ -1,10 +1,10 @@
 import { createContext, use } from "react";
 
 /** What an article is about. */
-export type ArticleTag = "work" | "thoughts" | "experiments" | "life";
+export type ArticleTag = "work" | "wins" | "thoughts" | "experiments" | "life";
 
 /** Every tag, in the order they are listed. */
-export const TAGS: readonly ArticleTag[] = ["work", "thoughts", "experiments", "life"];
+export const TAGS: readonly ArticleTag[] = ["work", "wins", "thoughts", "experiments", "life"];
 
 /** One article at `/article/{id}`, from a Markdown file in `src/articles/`. */
 export interface Article {
@@ -32,6 +32,7 @@ export function useArticle(id: string | undefined): Article | undefined {
 
 export const TAG_LABELS: { readonly [K in ArticleTag]: string } = {
 	work: "Work",
+	wins: "Wins",
 	thoughts: "Thoughts",
 	experiments: "Experiments",
 	life: "Life",
