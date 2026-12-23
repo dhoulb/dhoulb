@@ -664,3 +664,68 @@ a.stamp:hover {
 		animation: none !important;
 	}
 }
+
+/*
+ * Entry animations (see `src/enter.ts`). Only while `<html>` has `entering`, which the head script adds when motion is allowed.
+ * - `wait`: hidden until it scrolls into view. `in`: playing, after `--enter-delay`. `done`: back to normal, so hover and view transitions work as usual.
+ * - Each keyframe ends exactly on the element's resting transform, so there's no jump when the animation comes off.
+ */
+.entering [data-enter="wait"] {
+	opacity: 0;
+}
+.entering .receipt-home[data-enter="in"] {
+	animation: enter-receipt 1.1s var(--enter-delay, 0ms) both;
+}
+.entering .card-link[data-enter="in"] {
+	animation: enter-card 0.75s var(--enter-delay, 0ms) both;
+}
+/* The receipt drops from the top, overshoots a little, bounces and settles. */
+@keyframes enter-receipt {
+	0% {
+		opacity: 0;
+		transform: translateY(-110vh) rotate(-4deg);
+		animation-timing-function: cubic-bezier(0.4, 0, 0.8, 0.6);
+	}
+	10% {
+		opacity: 1;
+	}
+	55% {
+		transform: translateY(14px) rotate(1.2deg);
+		animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+	}
+	75% {
+		transform: translateY(-6px) rotate(-0.6deg);
+		animation-timing-function: cubic-bezier(0.4, 0, 0.4, 1);
+	}
+	90% {
+		transform: translateY(2px) rotate(0.2deg);
+	}
+	100% {
+		opacity: 1;
+		transform: none;
+	}
+}
+/* A card slides up, swings past its tilt, wobbles back and settles on it. */
+@keyframes enter-card {
+	0% {
+		opacity: 0;
+		transform: translateY(70px) rotate(calc(var(--tilt, 0deg) + 7deg));
+		animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+	}
+	45% {
+		opacity: 1;
+		transform: translateY(-8px) rotate(calc(var(--tilt, 0deg) - 2.5deg));
+		animation-timing-function: cubic-bezier(0.4, 0, 0.4, 1);
+	}
+	70% {
+		transform: translateY(2px) rotate(calc(var(--tilt, 0deg) + 1deg));
+		animation-timing-function: cubic-bezier(0.4, 0, 0.4, 1);
+	}
+	87% {
+		transform: translateY(0) rotate(calc(var(--tilt, 0deg) - 0.3deg));
+	}
+	100% {
+		opacity: 1;
+		transform: rotate(var(--tilt, 0deg));
+	}
+}

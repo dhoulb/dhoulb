@@ -6,9 +6,9 @@ import { getRandom, getSeed } from "../content.js";
  * - The tear is a `clip-path` polygon made from `seed`, so it looks random but is the same on the server and in the browser.
  * - The shadow is a `drop-shadow()` on the outer box, because `clip-path` cuts off a `box-shadow`.
  */
-export function Receipt({ seed, className, children }: { readonly seed: string; readonly className?: string; readonly children: ReactNode }): ReactElement {
+export function Receipt({ seed, className, enter, children }: { readonly seed: string; readonly className?: string; readonly enter?: boolean; readonly children: ReactNode }): ReactElement {
 	return (
-		<div className={className ? `receipt-shadow ${className}` : "receipt-shadow"}>
+		<div className={className ? `receipt-shadow ${className}` : "receipt-shadow"} data-enter={enter ? "wait" : undefined}>
 			<div className="receipt" style={{ clipPath: getTear(seed) }}>
 				{children}
 			</div>

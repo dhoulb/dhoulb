@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import { ArticleBody } from "./src/components/ArticleBody.js";
 import type { Article } from "./src/content.js";
+import { ENTER_SCRIPT } from "./src/enter.js";
 import { getSitePaths, Site } from "./src/Site.js";
 
 /** JSON that is safe inside a `<script>` tag. */
@@ -29,6 +30,7 @@ export async function renderSite(articles: readonly Article[], root: URL, outdir
 					<link rel="icon" type="image/png" href="/favicon.png" />
 					<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 					<link rel="alternate" type="application/rss+xml" title="Dave Houlbrooke" href="/feed.xml" />
+					<script dangerouslySetInnerHTML={{ __html: ENTER_SCRIPT }} />
 					<link rel="stylesheet" href={stylesheet} />
 					<script type="application/json" id="site-articles" dangerouslySetInnerHTML={{ __html: json }} />
 					<script type="module" src={script} async />
