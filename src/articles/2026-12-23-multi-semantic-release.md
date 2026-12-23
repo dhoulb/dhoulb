@@ -2,13 +2,13 @@
 id: multi-semantic-release
 title: multi-semantic-release
 tag: Experiments
-date: 2019-01-13
+date: 2026-12-23
 summary: an experiment in coordinated release of monorepos. proved it could be done. but should it?
 ---
 
 i've always been a semantic-release fan, and for a while i was really into monorepos too.
 
-[multi-semantic-release](https://github.com/dhoulb/multi-semantic-release) was an experiment in coordinated release of monorepos.
+multi-semantic-release was an experiment in coordinated release of monorepos.
 
 the hard part: correctly bumping a maze of interconnected, interdependent releases, while sticking within the semantic-release plugin system.
 
