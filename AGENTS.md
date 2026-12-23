@@ -43,7 +43,7 @@ Write every article with the `write-like-dave` skill (`.claude/skills/write-like
 
 - Background: orange dots on springs (`src/components/Dots.tsx`). They dodge the pointer, rock in a slow swell, and soft yellow ripples roll across by themselves. Hovering a link sends a ripple from the pointer.
 - Home: a white receipt with torn top and bottom (`<Receipt>`, a seeded `clip-path`), then the latest articles on dot grid card (`.cardstock`).
-- Article: a strip of receipt (`<Masthead>`), then the article on a big sheet of dot grid card, then more articles.
+- Article: a strip of receipt (`<Masthead>`), then the article on a big sheet of plain cotton paper (fine grain and a soft mottle, no dots, so the text stays calm), then more articles.
 - Fonts: Bowlby One SC (all-caps headings), Space Mono (receipt print), Inter for body text. Inlined in the CSS.
 - View transitions: React `<ViewTransition>` with shared names. The receipt, photo, name, and each article's card and title morph into place on the next page. See "View transitions" in `src/site.css`.
 
