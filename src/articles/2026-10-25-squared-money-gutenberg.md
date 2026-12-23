@@ -14,6 +14,6 @@ we "de-Elementored" Squared Money! plain Gutenberg now. nearly 480 pages and pos
 
 the number one thing stakeholders are concerned about in the new AI era is the robot running rampant and silently making distasteful mistakes they'll be legally liable for! if you wanna look good, you've gotta come to meetings loaded with proof and verification they can trust and audit.
 
-for this i built an external parity check tool that extracted all content from the site before, dated and recorded, and did a full text comparison after the rollout. all 77 rebuilt pages compared character by character, every difference reviewed.
+for this i built an external parity check tool that extracted all content from the site before, dated and recorded, and did a full text comparison after the rollout, dated and recorded. all 77 rebuilt pages compared character by character, every difference reviewed.
 
 ![Before and after text side by side. A match gets a tick. A difference is flagged for a person to review.](images/squared-money-text-check.webp)
