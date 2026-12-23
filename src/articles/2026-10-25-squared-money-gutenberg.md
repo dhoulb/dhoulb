@@ -3,7 +3,7 @@ id: squared-money-gutenberg
 title: De-Elementored
 tag: Work
 date: 2026-10-25
-summary: Squared Money moved to plain Gutenberg. Nearly 480 pages and posts, every word checked on the way.
+summary: Squared Money moved to plain Gutenberg. Nearly 480 pages and posts, and every word of the 77 converted pages checked.
 ---
 
 We "de-Elementored" Squared Money! Plain Gutenberg now. Nearly 480 pages and posts, 77 page layouts converted, disparate CSS aligned and the design and components harmonised.
