@@ -94,7 +94,7 @@ function Print({
 			onPointerLeave={onPointerLeave}
 			onFocus={e => e.currentTarget.matches(":focus-visible") && onTurn()}
 			onBlur={onReturn}
-			aria-label={`${formatDate(date)}: ${caption}`}
+			aria-label={caption ? `${formatDate(date)}: ${caption}` : formatDate(date)}
 		>
 			<span className="print-inner">
 				<span className="print-face print-front">
@@ -102,7 +102,7 @@ function Print({
 				</span>
 				<span className="print-face print-back" aria-hidden="true">
 					<time dateTime={date}>{formatDate(date)}</time>
-					<span className="print-caption">{caption}</span>
+					{caption && <span className="print-caption">{caption}</span>}
 				</span>
 			</span>
 		</a>

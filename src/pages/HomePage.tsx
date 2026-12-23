@@ -13,17 +13,17 @@ const LINKS = [
 	{ label: "Instagram", href: "https://www.instagram.com/dhoulb" },
 ];
 
-/** MOCK-UP: placeholder posts until the real ones are collected from Instagram. */
+/** My latest Instagram posts, taken by hand from my profile. The photos are in `public/photos/`, named by the post's shortcode. */
 const PHOTOS = [
-	"2026-12-14",
-	"2026-11-30",
-	"2026-11-02",
-	"2026-10-12",
-	"2026-09-20",
-	"2026-08-31",
-	"2026-08-03",
-	"2026-07-19",
-].map(date => ({ href: "https://www.instagram.com/dhoulb", date, caption: "the caption from the insta post goes here" }));
+	{ id: "DWJWiQNCCX-", date: "2026-03-21", caption: "" },
+	{ id: "DVJzwjiDrW1", date: "2026-02-24", caption: "" },
+	{ id: "DVJStppiLr9", date: "2026-02-24", caption: "**lion eating noises**" },
+	{ id: "DSxDLwMCDxj", date: "2025-12-27", caption: "#chinoise" },
+	{ id: "DKos9_fIMvA", date: "2025-06-08", caption: "self" },
+	{ id: "DKossYNI5bp", date: "2025-06-08", caption: "jelly" },
+	{ id: "DKosa8gIaew", date: "2025-06-08", caption: "fowl" },
+	{ id: "DJBqXsFoL06", date: "2025-04-29", caption: "Misbegotten dreams of forgotten futures past" },
+].map(({ id, date, caption }) => ({ href: `https://www.instagram.com/p/${id}/`, src: `/photos/${id}.webp`, date, caption }));
 
 /** The home page: my receipt in the middle, and the latest articles under it on pieces of dot grid card. */
 export function HomePage(): ReactElement {
