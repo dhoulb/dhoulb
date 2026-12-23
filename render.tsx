@@ -3,6 +3,7 @@ import { mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { renderToString } from "react-dom/server";
 import type { Article } from "./src/content.js";
+import { ENTER_SCRIPT } from "./src/enter.js";
 import { getSitePaths, Site } from "./src/Site.js";
 
 /** JSON that is safe inside a `<script>` tag. */
@@ -27,6 +28,7 @@ export async function renderSite(articles: readonly Article[], root: URL, outdir
 					<link rel="icon" href="/favicon.ico" sizes="48x48" />
 					<link rel="icon" type="image/png" href="/favicon.png" />
 					<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+					<script dangerouslySetInnerHTML={{ __html: ENTER_SCRIPT }} />
 					<link rel="stylesheet" href={stylesheet} />
 					<script type="application/json" id="site-articles" dangerouslySetInnerHTML={{ __html: json }} />
 					<script type="module" src={script} async />

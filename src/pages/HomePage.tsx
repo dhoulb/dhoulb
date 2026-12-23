@@ -4,6 +4,7 @@ import { ArticleCard } from "../components/ArticleCard.js";
 import { Avatar } from "../components/Avatar.js";
 import { Receipt } from "../components/Receipt.js";
 import { useArticles } from "../content.js";
+import { useEnter } from "../enter.js";
 
 const LINKS = [
 	{ label: "GitHub", href: "https://github.com/dhoulb" },
@@ -14,11 +15,12 @@ const LINKS = [
 /** The home page: my receipt in the middle, and the latest articles under it on pieces of dot grid card. */
 export function HomePage(): ReactElement {
 	const articles = useArticles();
+	useEnter();
 	return (
 		<Page title="Dave Houlbrooke" description="Dave Houlbrooke. Product engineering, climbing, design. Little wins and things I've made.">
 			<div className="home">
 				<ViewTransition name="receipt" share="morph">
-					<Receipt seed="home" className="receipt-home">
+					<Receipt seed="home" className="receipt-home" enter>
 						<p className="receipt-line">
 							<span>DHOULB.COM</span>
 							<span>No. {String(articles.length).padStart(4, "0")}</span>
@@ -54,7 +56,7 @@ export function HomePage(): ReactElement {
 					<h2 className="paint">Latest</h2>
 					<div className="cards">
 						{articles.map(article => (
-							<ArticleCard key={article.id} article={article} />
+							<ArticleCard key={article.id} article={article} enter />
 						))}
 					</div>
 				</section>

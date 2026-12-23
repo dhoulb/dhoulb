@@ -6,11 +6,11 @@ import { Stamp } from "./Stamp.js";
  * One article on a small piece of dot grid card, with a shadow and a slight tilt.
  * - The card and the article page's sheet share a view transition name, so the card grows into the page.
  */
-export function ArticleCard({ article }: { readonly article: Article }): ReactElement {
+export function ArticleCard({ article, enter }: { readonly article: Article; readonly enter?: boolean }): ReactElement {
 	const { id, title, tag, date, summary } = article;
 	const tilt = (getRandom(getSeed(id))() * 3 - 1.5).toFixed(2);
 	return (
-		<a href={`/article/${id}`} className="card-link" style={{ "--tilt": `${tilt}deg` } as CSSProperties}>
+		<a href={`/article/${id}`} className="card-link" data-enter={enter ? "wait" : undefined} style={{ "--tilt": `${tilt}deg` } as CSSProperties}>
 			<ViewTransition name={`article-${id}`} share="morph">
 				<article className="cardstock card">
 					<p className="meta">
