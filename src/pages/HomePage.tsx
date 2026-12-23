@@ -2,6 +2,7 @@ import { type ReactElement, ViewTransition } from "react";
 import { Page } from "shelving/ui/page/Page.js";
 import { ArticleCard } from "../components/ArticleCard.js";
 import { Avatar } from "../components/Avatar.js";
+import { Photos } from "../components/Photos.js";
 import { Receipt } from "../components/Receipt.js";
 import { useArticles } from "../content.js";
 import { useEnter } from "../enter.js";
@@ -11,6 +12,18 @@ const LINKS = [
 	{ label: "LinkedIn", href: "https://www.linkedin.com/in/dhoulb" },
 	{ label: "Instagram", href: "https://www.instagram.com/dhoulb" },
 ];
+
+/** MOCK-UP: placeholder posts until the real ones are collected from Instagram. */
+const PHOTOS = [
+	"2026-12-14",
+	"2026-11-30",
+	"2026-11-02",
+	"2026-10-12",
+	"2026-09-20",
+	"2026-08-31",
+	"2026-08-03",
+	"2026-07-19",
+].map(date => ({ href: "https://www.instagram.com/dhoulb", date, caption: "the caption from the insta post goes here" }));
 
 /** The home page: my receipt in the middle, and the latest articles under it on pieces of dot grid card. */
 export function HomePage(): ReactElement {
@@ -67,6 +80,7 @@ export function HomePage(): ReactElement {
 					</p>
 				</section>
 </ViewTransition>
+				<Photos photos={PHOTOS} />
 			</div>
 		</Page>
 	);

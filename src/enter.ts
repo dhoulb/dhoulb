@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 /**
- * Entry animations: on the first visit to a page, the receipt drops in from the top, then cards file in one by one as they scroll into view, jiggle and settle.
+ * Entry animations: on the first visit to a page, the receipt drops in from the top, then cards and photos file in one by one as they scroll into view, jiggle and settle.
  * - `ENTER_SCRIPT` runs in `<head>` before first paint and adds `entering` to `<html>`, which hides anything marked `data-enter="wait"`.
  * - It only does that when motion is allowed and the browser has `IntersectionObserver`, and it takes the class off again after a few seconds if the page script never starts. So nothing stays hidden if the script fails.
  * - `useEnter()` watches the marked elements. Each one that comes into view gets the next free slot in the queue, so they arrive in order with a steady beat.
