@@ -8,7 +8,7 @@ summary: I logged some kind of training every day for a hundred days. Most days 
 
 _Demo article. Real words coming soon._
 
-A hundred days of doing something, however small. Some days it was a full session at the wall. Some days it was ten minutes of stretching on the kitchen floor.
+A hundred days of doing something, however small. Some days it was a full session at the wall, some days it was ten minutes of stretching on the kitchen floor.
 
 ## What I learned
 

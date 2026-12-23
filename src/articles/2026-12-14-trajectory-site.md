@@ -16,4 +16,4 @@ Trajectory now has a proper marketing site, on its own domain, separate from the
 - Help articles and news, written in Markdown.
 - Pages that slide like a phone app when you tap a link.
 
-It took a lot of small decisions, but it feels good to see it out in the world.
+Lots of small decisions, but it feels really good to see it out in the world.
