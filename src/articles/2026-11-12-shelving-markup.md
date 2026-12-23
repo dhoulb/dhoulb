@@ -1,7 +1,7 @@
 ---
 id: shelving-markup
-title: Why I wrote my own Markdown parser
-tag: Thoughts
+title: Shelving Markdown parser
+tag: Work
 date: 2026-11-12
 summary: Writing your own Markdown parser is basically a rite of passage. Mine also fixes the bits of Markdown I disagree with.
 ---
