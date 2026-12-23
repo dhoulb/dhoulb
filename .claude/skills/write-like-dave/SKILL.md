@@ -25,6 +25,8 @@ If there is no ramble to work from, ask Dave for a 30-second voice note, or writ
 - Use _italics_ for the word Dave would stress out loud: "I've got _all these_ domains".
 - Keep the jokes, asides and strong opinions. They are the personality.
 - Casual words are good: folks, gotta, plus, weirdly big.
+- Text-speak contractions are fine, always lowercase: atm, btw, dw, np.
+- "lol" and "looool", semi-ironically. Sparingly.
 - Start with the point. No intro.
 - Stop when it's said. No summing up, no slogans, no neat closing line.
 - Show, then tell. Prefer a video, screenshot or example to a paragraph.
@@ -40,7 +42,8 @@ Dry dad nerd humour. Say something daft with a completely straight face, then mo
 - Give a dull technical thing a silly name, and never explain it.
 - Aim the joke at yourself, or at the job of making things. Never at other people.
 - One per section, tops. No winking, no "haha".
-- Old-style emoticons are fine, playfully or ironically: `:)` `;)` `:o` `:')`. Occasionally, not on every line. No emoji faces to flag a joke.
+- Old-style emoticons are fine, playfully or ironically: `:)` `;)` `:o` `:')`. Occasionally, not on every line.
+- Real emoji too, sparingly, from Dave's usual set: ❤ 👍🏼 😬 😅 😂 🥲 😔 🤷🏼‍♂️ 😮 😮‍💨 😭 😩 😒 👀 🤤 😁 👎🏼 🥵 💦 👑 🙏🏼 🚀 🔥. Don't use one just to flag a joke.
 - If you add a joke that isn't Dave's, point it out so Dave can bin it.
 
 Examples from Dave:
