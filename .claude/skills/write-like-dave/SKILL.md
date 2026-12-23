@@ -39,8 +39,6 @@ If there is no ramble to work from, ask Dave for a 30-second voice note, or writ
 - Keep commercially sensitive details vague, and say that they're sensitive.
 - A line in Dave's text that starts "// robot note" is an instruction to you. Follow it, and never publish it.
 
-Proposed, from Dave's rewrites (not yet confirmed):
-
 - Tight doesn't mean thin. Dave's versions can be longer than a draft, but every phrase lands.
 - Real people, not abstractions: "customer expectation" became "modern internet-brained consumers".
 - Name the bad version you avoided: "rainbow nightmare", "an idealised corporate shiny object the folks on the ground hate".
@@ -99,3 +97,26 @@ Dave's version:
 > Everyone knows as a maker you're supposed to have a portfolio, but making the things always gets in the way of making the thing about the things. Finally found time to ramble at the robot for long enough to iterate something launchable.
 >
 > Plus I've got _all these_ domains, can't just be sending folks to a blank page.
+
+## More examples
+
+Each pair is a draft, then Dave's version.
+
+Real people, named bad version:
+
+> New brand aligns customer expectation with clarity, with modern clean colours.
+
+> the new mark hits the quality bar modern internet-brained consumers expect, the pale colours are gentle and calming. making the scheme practical for our content team to actually use was another goal, enough variety to produce pages that hold visual interest without drowning users in a rainbow nightmare. a practical usable brand, not an idealised corporate shiny object the folks on the ground hate.
+
+Tight isn't thin, and give them a gotcha:
+
+> Hidden pages stay mounted, so scroll and half typed forms are kept. Costs memory, so the limit is 10.
+
+> the React 19.2 `<Activity>` element keeps pages mounted, so scroll position and form content are kept. for memory reasons you don't wanna keep too many of these (went with 10). quick gotcha: CSS rules that look for content in the page _will find_ these mounted but hidden elements, so you wanna nix them out.
+
+Hit it hard, real stakes:
+
+> Verifiable processes are _so_ important for large migrations in the AI era.
+
+> the number one thing stakeholders are concerned about in the new AI era is the robot running rampant and silently making distasteful mistakes they'll be legally liable for! if you wanna look good, you've gotta come to meetings loaded with proof and verification they can trust and audit.
+
