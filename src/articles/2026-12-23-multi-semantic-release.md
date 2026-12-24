@@ -25,5 +25,7 @@ with everything as a single package:
 
 in 2026 there's no downside to this approach. drop the complexity and keep your release pipeline _conceptually_ simple. this is also a good rule for life!
 
+![Boris Cherny: the stupid thing wins](https://x.com/andrewmichaelio/status/2135803757414007091)
+
 > Our life is frittered away by detail… Simplicity, simplicity, simplicity! I say, let your affairs be as two or three, and not a hundred or a thousand.
 > — Henry David Thoreau, _Walden_ (1854)

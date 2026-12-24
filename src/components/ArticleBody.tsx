@@ -9,6 +9,7 @@ import {
 	type MarkupRules,
 } from "shelving/markup";
 import { getSlug } from "shelving/util/string";
+import { getPostID, PostEmbed } from "./PostEmbed.js";
 import { Markup } from "shelving/ui/misc/Markup.js";
 
 /** The Markdown body of an article, with images. */
@@ -23,12 +24,15 @@ export function ArticleBody({ children }: { readonly children: string }): ReactE
 /**
  * An image or video on a line of its own: `![Alt text](images/name.webp)`, shown as a photo stuck onto the card.
  * - A `.mp4` plays muted on a loop, with the `.webp` of the same name as its poster.
+ * - An X post URL (`https://x.com/name/status/123`) shows the post, with its video, in a plain iframe (`<PostEmbed>`).
  * - `build.ts` copies each image into `/_site/` and points the body at the copy.
  * - The alt text is also the caption. It runs before the link rule, so `[alt](src)` is not read as a link.
  */
 const IMAGE_RULE = createMarkupRule(
 	createBlockRegExp<{ alt: string; src: string }>(/!\[(?<alt>[^\]\n]*)\]\((?<src>[^)\s]+)\)/),
 	(key, { alt, src }) => {
+		const post = getPostID(src);
+		if (post) return <PostEmbed key={key} id={post} url={src} title={alt} />;
 		const [path = "", query = ""] = src.split("?");
 		const poster = new URLSearchParams(query).get("poster") ?? undefined;
 		return (

@@ -61,6 +61,7 @@ export function renderFeed(articles: readonly Article[], root: URL): string {
 	const items = articles.map(({ id, title, date, summary, body }) => {
 		const link = new URL(`/article/${id}`, root).href;
 		const html = renderToStaticMarkup(<ArticleBody>{body}</ArticleBody>)
+			.replace(/<figure class="post-embed"><iframe[^>]*data-href="([^"]+)"[^>]*><\/iframe><\/figure>/g, '<p><a href="$1">Watch the video on X</a></p>')
 			.replace(/(src|poster|href)="#/g, `$1="${link}#`)
 			.replace(/(src|poster|href)="\//g, `$1="${root.origin}/`);
 		return `<item>

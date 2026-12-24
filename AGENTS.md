@@ -35,7 +35,7 @@ summary: One or two sentences for the card and under the title.
 ---
 ```
 
-Images go in `src/articles/images/`, on a line of their own: `![Alt text](images/name.webp)`. The build copies them into `/_site/` with a hash in the name.
+Images go in `src/articles/images/`, on a line of their own: `![Alt text](images/name.webp)`. The build copies them into `/_site/` with a hash in the name. An X post URL in the same syntax (`![Post text](https://x.com/name/status/123)`) shows the post and its video in a plain iframe, with no X script (`<PostEmbed>`); the feed gets a link instead.
 
 Write every article with the `write-like-dave` skill (`.claude/skills/write-like-dave/SKILL.md`). Agreed wording rules go in that file.
 
