@@ -592,6 +592,8 @@ a.stamp:hover {
 .prose pre {
 	padding: 16px 18px;
 	overflow-x: auto;
+	white-space: pre-wrap; /* Wrap long lines (such as a prompt to copy), so the reader never scrolls sideways. */
+	overflow-wrap: anywhere;
 	border-radius: 4px;
 	background: var(--ink);
 	color: var(--cream);
